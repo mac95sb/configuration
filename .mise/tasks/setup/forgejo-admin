@@ -15,11 +15,27 @@ while [ ! -f "$forgejo_config" ] && [ "$attempt" -lt 15 ]; do
   sleep 2
   attempt=$((attempt + 1))
 done
-if ! users=$(sudo -u svc_forgejo /usr/local/bin/forgejo admin user list \
-  --work-path "$forgejo_work_path" --config "$forgejo_config"); then
-  printf '%s\n' 'Could not list Forgejo users; refusing to treat a service error as an empty database.' >&2
-  exit 1
-fi
+work=$(mktemp -d "${TMPDIR:-/tmp}/forgejo-admin.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+list_forgejo_users() {
+  sudo -u svc_forgejo /usr/local/bin/forgejo admin user list \
+    --work-path "$forgejo_work_path" --config "$forgejo_config"
+}
+while :; do
+  if list_forgejo_users >"$work/users" 2>"$work/error"; then
+    users=$(cat "$work/users")
+    break
+  fi
+  if { ! grep -Fq 'no such table: user' "$work/error" &&
+    ! grep -Fq 'no such table: user' "$work/users"; } || [ "$attempt" -ge 30 ]; then
+    cat "$work/error" >&2
+    cat "$work/users" >&2
+    printf '%s\n' 'Could not list Forgejo users; refusing to treat a service error as an empty database.' >&2
+    exit 1
+  fi
+  attempt=$((attempt + 1))
+  sleep 2
+done
 if printf '%s\n' "$users" | grep -Eq '^[[:space:]]*[0-9]+[[:space:]]+'; then
   say 'A Forgejo user already exists; skipping administrator creation'
 else
