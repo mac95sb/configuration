@@ -28,11 +28,23 @@ client() {
   fi
 }
 status() {
-  client supervisor status --json >"$work/status.json" || return 1
-  state=$(json_value "$work/status.json" status string) || return 1
-  case $state in up | down) printf '%s\n' "$state" ;; *) return 1 ;; esac
+  client supervisor status --json >"$work/status.json" || {
+    printf 'Could not query the %s supervisor status.\n' "$user" >&2
+    return 1
+  }
+  state=$(json_value "$work/status.json" status string) || {
+    printf 'Could not read the %s supervisor status response.\n' "$user" >&2
+    return 1
+  }
+  case $state in
+  up | down) printf '%s\n' "$state" ;;
+  *)
+    printf 'Unexpected %s supervisor status: %s\n' "$user" "$state" >&2
+    return 1
+    ;;
+  esac
 }
-for user in mac root; do status >/dev/null; done
+for user in mac root; do status >/dev/null || die "Cannot activate until the $user supervisor status is available."; done
 for domain in "gui/$(id -u mac)/pitchfork" system/pitchfork; do
   if launchctl print "$domain" >/dev/null 2>&1; then launchctl disable "$domain"; fi
 done
