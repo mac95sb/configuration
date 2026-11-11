@@ -20,7 +20,7 @@ if ! sudo test -f "$sudo_file"; then
 fi
 
 dock_apps='
-/Applications/Safari.app/
+/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app
 /System/Applications/Messages.app/
 /System/Applications/Mail.app/
 /System/Applications/Calendar.app/
