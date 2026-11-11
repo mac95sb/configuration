@@ -156,8 +156,8 @@ mise run TASK --help
 ```
 
 Mail testing intentionally submits to **both** `maclong9@icloud.com` and
-`contact@maclong.dev`, configured in `vars.mail_test_recipients`. Queue submission
-does not prove inbox delivery; direct Postfix delivery is intentional.
+`contact@maclong.dev`. Queue submission does not prove inbox delivery; direct
+Postfix delivery is intentional.
 
 Local Restic readback is **not Apple upload confirmation**. Independently download
 and verify the repository/artifacts on another machine before relying on them.

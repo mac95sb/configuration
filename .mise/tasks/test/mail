@@ -1,14 +1,14 @@
 #!/bin/sh
 #MISE description="Send a direct-delivery mail smoke test"
-#MISE env={MAIL_TEST_RECIPIENTS = "{{ vars.mail_test_recipients }}"}
+#MISE env={MAIL_TEST_RECIPIENTS = "maclong9@icloud.com contact@maclong.dev"}
 set -eu
 [ "$#" = 0 ] || exit 2
 
-# This list is maintained as whitespace-separated addresses in mise.toml.
+# The task owns this fixed list of recipients.
 # shellcheck disable=SC2086
 set -- $MAIL_TEST_RECIPIENTS
 if [ "$#" -eq 0 ]; then
-  printf '%s\n' 'Set mail_test_recipients in mise.toml before running this task.' >&2
+  printf '%s\n' 'MAIL_TEST_RECIPIENTS must include at least one address.' >&2
   exit 1
 fi
 

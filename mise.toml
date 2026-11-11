@@ -21,9 +21,6 @@ excludes = [
 [task_templates.uncached]
 cache = { enabled = false }
 
-[vars]
-mail_test_recipients = "maclong9@icloud.com contact@maclong.dev"
-
 [dotfiles]
 "~/.config/delta/AGENTS.md" = {}
 "~/.config/git/config" = {}
