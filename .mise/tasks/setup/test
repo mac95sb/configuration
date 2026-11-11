@@ -16,10 +16,16 @@ case $1 in
     case "$1:${2:-}" in
       -L:/etc/fnox/config.toml) [ "${FIXTURE_CONFIG_LINK:-false}" = true ] ;;
       -e:/etc/fnox/config.toml) [ "${FIXTURE_CONFIG:-false}" = true ] ;;
+      -L:/Library/LaunchDaemons/pitchfork.plist) [ "${FIXTURE_PITCHFORK_LINK:-false}" = true ] ;;
+      -e:/Library/LaunchDaemons/pitchfork.plist | -f:/Library/LaunchDaemons/pitchfork.plist) [ "${FIXTURE_PITCHFORK:-false}" = true ] ;;
       *) [ "${FIXTURE_READY:-false}" = true ] ;;
     esac
     ;;
   cmp) [ "${FIXTURE_CONFIG_MATCH:-false}" = true ] ;;
+  plutil)
+    [ "${FIXTURE_PITCHFORK_LABEL:-}" = pitchfork ] || exit 1
+    printf '%s\n' "$FIXTURE_PITCHFORK_LABEL"
+    ;;
   *) exit 97 ;;
 esac
 SUDO
@@ -29,15 +35,17 @@ printf '%s\n' "$*" >>"$FIXTURE_LOG"
 MISE
 chmod 700 "$work/bin/sudo" "$work/bin/mise"
 export PATH="$work/bin:$PATH" FIXTURE_LOG="$work/calls"
-export MISE_INSTALLED_TOOLS=restic FIXTURE_READY=true
+export MISE_INSTALLED_TOOLS=restic FIXTURE_READY=true FIXTURE_PITCHFORK=true FIXTURE_PITCHFORK_LABEL=pitchfork
 MISE_SETUP_IN_PROGRESS=1 /bin/sh "$repo/.mise/tasks/setup/auto"
 [ ! -e "$FIXTURE_LOG" ]
 FIXTURE_READY=false /bin/sh "$repo/.mise/tasks/setup/auto"
 [ ! -e "$FIXTURE_LOG" ]
+export FIXTURE_READY=true
 /bin/sh "$repo/.mise/tasks/setup/auto"
 printf 'run daemon:install\nrun daemon:activate\n' >"$work/expected"
 cmp "$work/expected" "$FIXTURE_LOG"
 # State checks use disposable checkouts and a privilege shim.
+FIXTURE_PITCHFORK=false
 mkdir -p "$work/home/Developer/configuration/.git" "$work/home/Developer/robin/.git"
 HOME=$work/home FIXTURE_READY=true usage_new=false /bin/sh "$repo/.mise/tasks/setup/state-check"
 if HOME=$work/home FIXTURE_READY=true usage_new=true /bin/sh "$repo/.mise/tasks/setup/state-check"; then
@@ -47,6 +55,25 @@ fi
 HOME=$work/home FIXTURE_READY=false usage_new=true /bin/sh "$repo/.mise/tasks/setup/state-check"
 HOME=$work/home FIXTURE_READY=false FIXTURE_CONFIG=true FIXTURE_CONFIG_MATCH=true usage_new=true \
   /bin/sh "$repo/.mise/tasks/setup/state-check"
+HOME=$work/home FIXTURE_READY=false FIXTURE_CONFIG=true FIXTURE_CONFIG_MATCH=true \
+  FIXTURE_PITCHFORK=true FIXTURE_PITCHFORK_LABEL=pitchfork usage_new=true \
+  /bin/sh "$repo/.mise/tasks/setup/state-check"
+if HOME=$work/home FIXTURE_READY=false FIXTURE_CONFIG=false FIXTURE_PITCHFORK=true \
+  FIXTURE_PITCHFORK_LABEL=pitchfork usage_new=true /bin/sh "$repo/.mise/tasks/setup/state-check"; then
+  echo 'Fresh setup accepted a Pitchfork LaunchDaemon without a reviewed config.' >&2
+  exit 1
+fi
+if HOME=$work/home FIXTURE_READY=false FIXTURE_CONFIG=true FIXTURE_CONFIG_MATCH=true \
+  FIXTURE_PITCHFORK=true FIXTURE_PITCHFORK_LABEL=other usage_new=true \
+  /bin/sh "$repo/.mise/tasks/setup/state-check"; then
+  echo 'Fresh setup accepted an unrelated LaunchDaemon.' >&2
+  exit 1
+fi
+if HOME=$work/home FIXTURE_READY=false FIXTURE_CONFIG=true FIXTURE_CONFIG_MATCH=true \
+  FIXTURE_PITCHFORK_LINK=true usage_new=true /bin/sh "$repo/.mise/tasks/setup/state-check"; then
+  echo 'Fresh setup accepted a linked Pitchfork LaunchDaemon.' >&2
+  exit 1
+fi
 if HOME=$work/home FIXTURE_READY=false FIXTURE_CONFIG=true FIXTURE_CONFIG_MATCH=false usage_new=true \
   /bin/sh "$repo/.mise/tasks/setup/state-check"; then
   echo 'Fresh setup accepted a different existing fnox config.' >&2
