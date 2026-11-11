@@ -39,5 +39,8 @@ for app_path in $dock_apps; do
     "{ \"tile-data\" = { \"file-data\" = { \"_CFURLString\" = \"file://$app_path\"; \"_CFURLStringType\" = 15; }; }; \"tile-type\" = \"file-tile\"; }"
 done
 defaults write com.apple.dock persistent-apps -array
-defaults write com.apple.dock persistent-apps -array-add "$@"
+while [ "$#" -gt 0 ]; do
+  defaults write com.apple.dock persistent-apps -array-add "$1"
+  shift
+done
 killall Dock || :
