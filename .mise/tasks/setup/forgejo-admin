@@ -50,6 +50,6 @@ else
     --random-password \
     --must-change-password \
     --admin
-  say --wait 'Save the generated password above' \
+  say 'Save the generated password above' \
     'Forgejo requires changing it at first login.'
 fi
