@@ -8,11 +8,13 @@ exec sudo /usr/bin/env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME=/var/root \
   /bin/sh -eu -c '
   p=/usr/local/libexec/mac-server/tasks/daemon/activate-runtime
   for f in /usr /usr/local /usr/local/libexec /usr/local/libexec/mac-server /usr/local/libexec/mac-server/tasks /usr/local/libexec/mac-server/tasks/daemon "$p"; do
-    [ ! -L "$f" ] && [ "$(stat -f %u "$f")" = 0 ] || exit 1
+    [ ! -L "$f" ] && [ -e "$f" ] || { printf "Missing or linked protected path: %s\n" "$f" >&2; exit 1; }
+    owner=$(stat -f %u "$f")
+    [ "$owner" = 0 ] || { printf "Protected path is not root-owned: %s\n" "$f" >&2; exit 1; }
     m=$(stat -f %Lp "$f")
-    [ "$((0$m & 022))" = 0 ] || exit 1
+    [ "$((0$m & 022))" = 0 ] || { printf "Writable protected path: %s\n" "$f" >&2; exit 1; }
     a=$(ls -lde "$f")
-    case ${a%% *} in *+*) exit 1 ;; esac
+    case ${a%% *} in *+*) printf "ACL on protected path: %s\n" "$f" >&2; exit 1 ;; esac
   done
   exec /bin/sh "$p"
 '
