@@ -41,6 +41,9 @@ relayhost|
 POSTCONF_TESTS
 
 sudo launchctl enable system/com.apple.postfix.master
-sudo launchctl kickstart -k system/com.apple.postfix.master
-
-printf '%s\n' 'Postfix is ready for local, direct delivery.'
+if sudo launchctl kickstart -k system/com.apple.postfix.master; then
+  printf '%s\n' 'Postfix is ready for local, direct delivery.'
+else
+  printf '%s\n' \
+    'Postfix configuration is ready, but macOS blocked its immediate start. The service may start on demand; check Postfix before relying on outbound mail.' >&2
+fi
