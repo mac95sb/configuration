@@ -47,7 +47,8 @@ directory() {
     [ "$(/usr/bin/stat -f %Lp "$1")" = 700 ] || die "Private directory requires mode 700: $1"
   else
     permissions=$(/usr/bin/stat -f %Lp "$1")
-    [ "$((0$permissions & 0755))" = "$((0755))" ] || die "Protected directory lacks required access: $1"
+    required_permissions=${2:-755}
+    [ "$((0$permissions & 0$required_permissions))" = "$((0$required_permissions))" ] || die "Protected directory lacks required access: $1"
   fi
 }
 

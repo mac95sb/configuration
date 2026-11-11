@@ -58,7 +58,7 @@ fi
 directory /etc/pitchfork
 taplo check "$repo/pitchfork.toml"
 atomic_install "$repo/pitchfork.toml" /etc/pitchfork/config.toml 644
-directory /var/log/services
+directory /var/log/services 750
 chgrp observability /var/log/services
 chmod 750 /var/log/services
 for log in pitchfork supervisor postfix; do
