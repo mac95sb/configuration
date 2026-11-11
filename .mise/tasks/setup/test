@@ -1,5 +1,5 @@
 #!/bin/sh
-#MISE description="Test postinstall and fresh/existing setup guards without sudo or service changes"
+#MISE description="Test fresh/existing setup guards without sudo or service changes"
 #MISE extends="uncached"
 set -eu
 [ "$#" = 0 ] || exit 2
@@ -35,16 +35,8 @@ printf '%s\n' "$*" >>"$FIXTURE_LOG"
 MISE
 chmod 700 "$work/bin/sudo" "$work/bin/mise"
 export PATH="$work/bin:$PATH" FIXTURE_LOG="$work/calls"
-export MISE_INSTALLED_TOOLS=restic FIXTURE_READY=true FIXTURE_PITCHFORK=true FIXTURE_PITCHFORK_LABEL=pitchfork
-MISE_SETUP_IN_PROGRESS=1 /bin/sh "$repo/.mise/tasks/setup/auto"
-[ ! -e "$FIXTURE_LOG" ]
-FIXTURE_READY=false /bin/sh "$repo/.mise/tasks/setup/auto"
-[ ! -e "$FIXTURE_LOG" ]
-export FIXTURE_READY=true
-/bin/sh "$repo/.mise/tasks/setup/auto"
-printf 'run daemon:install\nrun daemon:activate\n' >"$work/expected"
-cmp "$work/expected" "$FIXTURE_LOG"
 # State checks use disposable checkouts and a privilege shim.
+export FIXTURE_READY=true FIXTURE_PITCHFORK=true FIXTURE_PITCHFORK_LABEL=pitchfork
 FIXTURE_PITCHFORK=false
 mkdir -p "$work/home/Developer/configuration/.git" "$work/home/Developer/robin/.git"
 HOME=$work/home FIXTURE_READY=true usage_new=false /bin/sh "$repo/.mise/tasks/setup/state-check"

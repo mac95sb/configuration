@@ -26,11 +26,10 @@ instructions from `.config/delta/AGENTS.md` and `~/.config/vim/vimrc` from
 `.config/vim/vimrc`.
 The existing Cloudflare Tunnel, DNS and Access policies are retained.
 
-`postinstall` calls `setup:auto`. On an established server it deploys reviewed
-runtime changes, then activates them. On a fresh/partial host it only reports the
-next step. `MISE_SETUP_IN_PROGRESS=1` suppresses these actions during setup and
-recovery. Review changes **before** installing infrastructure tools, since an
-ordinary install can restart services. Mise itself never runs under sudo.
+Mise installs do not provision or restart services automatically. Run
+`sh setup.sh` to explicitly configure an existing/recovered server, or
+`sh setup.sh --new` for a genuinely new host. Review changes **before** installing
+infrastructure tools. Mise itself never runs under sudo.
 
 If bootstrap reports permission errors in `~/.local/state/mise` or
 `~/.config/delta`, inspect their ownership first. Previous root-run setup may

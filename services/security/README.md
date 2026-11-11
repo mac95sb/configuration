@@ -1,6 +1,6 @@
 # Privileged runtime
 
-Mise always runs as `mac`, including postinstall. `daemon:install` is the explicit
+Mise always runs as `mac`. `daemon:install` is the explicit
 administrative boundary: review the checkout and selected tools before invoking
 it. Its elevated deployment script copies selected binaries as root-owned regular
 files and tasks/helpers beneath `/usr/local/libexec/mac-server`. Root daemons do
@@ -39,8 +39,7 @@ collector paths as root. No ciphertext mirror or courier is involved.
 Pitchfork's root boot job uses the protected binary, `/var/empty`,
 `XDG_CONFIG_HOME=/etc` and disabled implicit supervisor startup. Activation rejects
 unknown supervisor states and stops applications before supervisors. `--stage`
-does not register/start jobs or configure logs; recovery tool installs suppress
-postinstall provisioning with `MISE_SETUP_IN_PROGRESS=1`.
+does not register/start jobs or configure logs.
 
 Recovery compares all existing credentials before installing anything and never
 replaces differing identities/passwords. Installation requires stopped server jobs,

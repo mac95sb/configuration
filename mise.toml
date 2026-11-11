@@ -7,9 +7,6 @@ auto_update = true
 # Tool versions and update review remain declared in this config.
 lockfile = false
 
-[hooks]
-postinstall = "mise run setup:auto"
-
 [task_config]
 excludes = [
   ".mise/tasks/_common",
