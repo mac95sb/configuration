@@ -19,8 +19,10 @@ preserving only named secret variables. The shared `ADMIN_PASSWORD` is age
 encrypted in `fnox.toml` and mapped to Grafana's `GF_SECURITY_ADMIN_PASSWORD`.
 The one-time Forgejo user setup passes it through Forgejo's `--password` argument,
 which briefly exposes it in the process list; Forgejo provides no stdin or
-password-file option. The age identity is not passed to applications. Keep sudo's
-normal env_reset policy.
+password-file option. Rotate it with `mise run secrets:rotate-admin`, commit the
+updated `fnox.toml`, then rerun setup to sync Forgejo and restart Grafana. The task
+encrypts to the configured recipients and does not change the age identity. Keep
+sudo's normal env_reset policy.
 
 Service users limit the impact of a compromised application. Forgejo owns its
 data; the monitoring account does not need write access to it or your personal

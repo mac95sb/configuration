@@ -26,7 +26,6 @@ dock_apps='
 /System/Applications/Calendar.app
 /System/Applications/Reminders.app
 /System/Applications/Notes.app
-/System/Applications/Books.app
 /System/Applications/Music.app
 '
 set --
