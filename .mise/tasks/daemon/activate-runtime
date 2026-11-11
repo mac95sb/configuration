@@ -38,6 +38,11 @@ status() {
   }
   case $state in
   up | down) printf '%s\n' "$state" ;;
+  unknown)
+    detail=$(json_value "$work/status.json" error string 2>/dev/null) || detail='no error detail provided'
+    printf 'The %s supervisor is running but its status is unknown: %s\n' "$user" "$detail" >&2
+    return 1
+    ;;
   *)
     printf 'Unexpected %s supervisor status: %s\n' "$user" "$state" >&2
     return 1
