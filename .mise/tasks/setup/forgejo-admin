@@ -10,6 +10,8 @@ set -eu
 say 'Creating the first Forgejo administrator, if needed'
 forgejo_work_path=/Users/svc_forgejo/forgejo-data
 forgejo_config=$forgejo_work_path/app.ini
+forgejo_admin_username=mac
+forgejo_admin_email=contact@maclong.dev
 attempt=0
 while [ ! -f "$forgejo_config" ] && [ "$attempt" -lt 15 ]; do
   sleep 2
@@ -39,16 +41,12 @@ done
 if printf '%s\n' "$users" | grep -Eq '^[[:space:]]*[0-9]+[[:space:]]+'; then
   say 'A Forgejo user already exists; skipping administrator creation'
 else
-  say 'Choose the initial Forgejo administrator'
-  printf '%s' 'Username: '
-  read -r forgejo_username
-  printf '%s' 'Email: '
-  read -r forgejo_email
+  say "Creating the initial Forgejo administrator: $forgejo_admin_username"
   sudo -u svc_forgejo /usr/local/bin/forgejo admin user create \
     --work-path "$forgejo_work_path" \
     --config "$forgejo_config" \
-    --username "$forgejo_username" \
-    --email "$forgejo_email" \
+    --username "$forgejo_admin_username" \
+    --email "$forgejo_admin_email" \
     --random-password \
     --must-change-password \
     --admin
