@@ -1,16 +1,25 @@
 #!/bin/sh
 #MISE description="Resolve one fixed service secret profile as root, then drop privileges"
 #MISE extends="uncached"
-#USAGE arg "<service>" help="Fixed service to launch" { choices "forgejo" "alloy" "grafana" }
+#USAGE arg "<service>" help="Fixed service operation" { choices "forgejo" "alloy" "grafana" "forgejo-admin" }
 set -eu
 service=${usage_service:-${1:-}}
 case $service in
 forgejo) profile=forgejo ;;
 alloy) profile=observability ;;
-grafana) profile=grafana,notifications ;;
+grafana) profile=notifications,admin ;;
+forgejo-admin) profile='admin' ;;
 *) exit 2 ;;
 esac
-[ "$#" -le 1 ] || exit 2
+if [ "$service" = forgejo-admin ]; then
+  [ "$#" = 4 ] || exit 2
+  action=$2
+  case $action in create | change-password) ;; *) exit 2 ;; esac
+  set -- "$service" "$action" "$3" "$4"
+else
+  [ "$#" -le 1 ] || exit 2
+  set -- "$service"
+fi
 base=$(CDPATH='' cd -- "$(dirname "$0")/../.." && pwd -P)
 # shellcheck source=.mise/tasks/_common
 . "$base/tasks/_common"
@@ -23,4 +32,4 @@ exec /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin HOME=/var
   FNOX_AGE_KEY_FILE=/etc/fnox/operational.key FNOX_CONFIG_DIR=/etc/fnox \
   /usr/local/bin/fnox exec --no-defaults --non-interactive --no-daemon \
   --config /etc/fnox/config.toml --profile "$profile" -- \
-  /bin/sh "$base/tasks/security/child" "$service"
+  /bin/sh "$base/tasks/security/child" "$@"

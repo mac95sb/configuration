@@ -40,10 +40,11 @@ while [ "$index" -lt "$count" ]; do
   case $recipient in *[!a-z0-9]*) die 'Invalid age recipient.' ;; esac
   index=$((index + 1))
 done
-keys config.profiles forgejo grafana notifications observability
-for profile in forgejo grafana notifications observability; do
+keys config.profiles admin forgejo grafana notifications observability
+for profile in admin forgejo grafana notifications observability; do
   keys "config.profiles.$profile" secrets
   case $profile in
+  admin) names=ADMIN_PASSWORD ;;
   forgejo) names='FORGEJO__SECURITY__INTERNAL_TOKEN FORGEJO__SECURITY__SECRET_KEY' ;;
   grafana) names=GF_SECURITY_ADMIN_PASSWORD ;;
   notifications) names=NTFY_URL ;;

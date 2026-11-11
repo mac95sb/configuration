@@ -11,12 +11,16 @@ extended ACLs. Private work/credentials have root-only ancestors. Deployment
 replaces individual files through adjacent temporary files; it is not an atomic
 all-runtime upgrade. Failure never activates the new boot configuration.
 
-Fnox is restricted to the fixed age provider/key-file path, four service profiles,
+Fnox is restricted to the fixed age provider/key-file path, service profiles,
 and exact secret-name allowlists. Hooks, executable providers, imports, global
 defaults and environment-control variables are rejected. A clean root launcher
 resolves one explicit profile, then its fixed child drops to the service UID,
-preserving only named secret variables. Values never appear in argv; the age
-identity is not passed to applications. Keep sudo's normal env_reset policy.
+preserving only named secret variables. The shared `ADMIN_PASSWORD` is age
+encrypted in `fnox.toml` and mapped to Grafana's `GF_SECURITY_ADMIN_PASSWORD`.
+The one-time Forgejo user setup passes it through Forgejo's `--password` argument,
+which briefly exposes it in the process list; Forgejo provides no stdin or
+password-file option. The age identity is not passed to applications. Keep sudo's
+normal env_reset policy.
 
 Service users limit the impact of a compromised application. Forgejo owns its
 data; the monitoring account does not need write access to it or your personal
