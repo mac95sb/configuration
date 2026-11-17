@@ -25,7 +25,7 @@ run = "/usr/local/bin/node_exporter --web.listen-address=127.0.0.1:9101 --collec
 user = "svc_observability"
 boot_start = true
 cron = { schedule = "0 * * * * *", retrigger = "finish" }
-run = "/bin/sh /usr/local/libexec/mac-server/tasks/metrics/soc"
+run = "/bin/sh /Users/mac/Developer/configuration/.mise/tasks/metrics/soc"
 
 [daemons.blackbox]
 user = "svc_observability"
@@ -67,7 +67,7 @@ run = "/bin/sh /usr/local/libexec/mac-server/tasks/logs/pitchfork"
 [daemons.log_shipper_postfix]
 user = "mac"
 boot_start = true
-run = "/bin/sh /usr/local/libexec/mac-server/tasks/logs/postfix"
+run = "/bin/sh /Users/mac/Developer/configuration/.mise/tasks/logs/postfix"
 
 [daemons.backup]
 user = "root"

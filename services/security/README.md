@@ -3,8 +3,10 @@
 Mise always runs as `mac`. `daemon:install` is the explicit
 administrative boundary: review the checkout and selected tools before invoking
 it. Its elevated deployment script copies selected binaries as root-owned regular
-files and tasks/helpers beneath `/usr/local/libexec/mac-server`. Root daemons do
-not follow executable links into a user's tool installation or run Mise.
+files and privileged task helpers beneath `/usr/local/libexec/mac-server`. Root
+daemons do not follow executable links into a user's tool installation or run Mise.
+Unprivileged Pitchfork jobs run their scripts from the checkout as their configured
+service account; those jobs cannot perform root operations through that path.
 
 Protected paths reject symlinks, unsafe ownership, writable parent chains and
 extended ACLs. Private work/credentials have root-only ancestors. Deployment

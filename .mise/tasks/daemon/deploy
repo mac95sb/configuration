@@ -37,15 +37,24 @@ printf '%s\n' "$recipients" | grep -Fxq "$operational_recipient" ||
   die 'The existing operational identity cannot decrypt this fnox config; refusing deployment.'
 atomic_install "$config" /etc/fnox/config.toml 600
 atomic_install "$repo/.mise/tasks/_common" "$base/tasks/_common" 644
-for domain in backup security forgejo metrics logs recovery daemon; do
+for domain in backup security forgejo logs recovery daemon; do
   directory "$base/tasks/$domain"
 done
 for domain in backup recovery; do
   atomic_install "$repo/.mise/tasks/$domain/_common" "$base/tasks/$domain/_common" 644
 done
-for task in backup/operate security/service security/child forgejo/start forgejo/bootstrap metrics/soc logs/pitchfork logs/postfix recovery/install-runtime daemon/activate-runtime; do
+for task in backup/operate security/service security/child forgejo/start forgejo/bootstrap logs/pitchfork recovery/install-runtime daemon/activate-runtime; do
   atomic_install "$repo/.mise/tasks/$task" "$base/tasks/$task"
 done
+for task in metrics/soc logs/postfix; do
+  path=$base/tasks/$task
+  if [ -e "$path" ] || [ -L "$path" ]; then
+    trusted "$path"
+    [ -f "$path" ] || die "Not a regular obsolete runtime task: $path"
+    rm -f "$path"
+  fi
+done
+rmdir "$base/tasks/metrics" 2>/dev/null || :
 for name in forgejo grafana; do
   printf '#!/bin/sh\nexec /opt/homebrew/bin/%s "$@"\n' "$name" >"$base/.brew-wrapper"
   atomic_install "$base/.brew-wrapper" "/usr/local/bin/$name"

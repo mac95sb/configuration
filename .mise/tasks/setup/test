@@ -80,4 +80,4 @@ if HOME=$work/home FIXTURE_READY=false usage_new=false /bin/sh "$repo/.mise/task
   echo 'Existing setup accepted missing recovery data.' >&2
   exit 1
 fi
-printf '%s\n' 'Postinstall preserves user/root separation; fresh setup can resume only with its exact reviewed config.'
+printf '%s\n' 'Fresh setup resumes only with its exact reviewed config and refuses unsafe existing state.'
