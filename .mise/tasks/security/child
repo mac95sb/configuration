@@ -6,6 +6,7 @@ set -eu
 [ "$(id -u)" = 0 ] || exit 2
 case ${1:-} in
 forgejo-admin) [ "$#" = 4 ] || exit 2 ;;
+forgejo-bootstrap) [ "$#" = 3 ] || exit 2 ;;
 *) [ "$#" = 1 ] || exit 2 ;;
 esac
 unset FNOX_AGE_KEY FNOX_AGE_KEY_FILE FNOX_CONFIG_DIR
@@ -35,6 +36,12 @@ forgejo-admin)
       --must-change-password=false
     ;;
   esac
+  ;;
+forgejo-bootstrap)
+  [ "$#" = 3 ] && [ -n "${ADMIN_PASSWORD:-}" ] || exit 2
+  case $3 in fresh | existing) ;; *) exit 2 ;; esac
+  exec /usr/bin/sudo -n -H --preserve-env=ADMIN_PASSWORD -u svc_forgejo -- \
+    /bin/sh /usr/local/libexec/mac-server/tasks/forgejo/bootstrap "$2" "$3"
   ;;
 alloy)
   exec /usr/bin/sudo -n -H --preserve-env=SCRUB_SALT -u svc_observability -- \

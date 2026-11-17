@@ -43,7 +43,7 @@ done
 for domain in backup recovery; do
   atomic_install "$repo/.mise/tasks/$domain/_common" "$base/tasks/$domain/_common" 644
 done
-for task in backup/operate security/service security/child forgejo/start metrics/soc logs/pitchfork logs/postfix recovery/install-runtime daemon/activate-runtime; do
+for task in backup/operate security/service security/child forgejo/start forgejo/bootstrap metrics/soc logs/pitchfork logs/postfix recovery/install-runtime daemon/activate-runtime; do
   atomic_install "$repo/.mise/tasks/$task" "$base/tasks/$task"
 done
 for name in forgejo grafana; do

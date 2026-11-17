@@ -35,4 +35,4 @@ for name in configuration robin; do
   printf '%s: origin -> %s (previous remotes preserved)\n' "$name" "$url"
 done
 printf '%s\n' 'Uses the local SSH URL rewrite in .config/git/config on this Mac.' \
-  'No commits, pushes, key registration or remote repository creation were performed.'
+  'This task only configures remotes; setup:git handles keys and repositories.'

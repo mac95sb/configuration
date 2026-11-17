@@ -25,6 +25,9 @@ Mise bootstrap installs packages, preferences and symlinks, including Delta's
 instructions from `.config/delta/AGENTS.md` and `~/.config/vim/vimrc` from
 `.config/vim/vimrc`.
 The existing Cloudflare Tunnel, DNS and Access policies are retained.
+Fresh setup also registers the local SSH public key with the new Forgejo account,
+creates the private `mac/configuration` and `mac/robin` repositories, and pins the
+loopback SSH host key. No Forgejo web-UI setup is needed.
 
 Mise installs do not provision or restart services automatically. Run
 `sh setup.sh` to explicitly configure an existing/recovered server, or

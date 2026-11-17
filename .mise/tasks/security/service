@@ -1,14 +1,14 @@
 #!/bin/sh
 #MISE description="Resolve one fixed service secret profile as root, then drop privileges"
 #MISE extends="uncached"
-#USAGE arg "<service>" help="Fixed service operation" { choices "forgejo" "alloy" "grafana" "forgejo-admin" }
+#USAGE arg "<service>" help="Fixed service operation" { choices "forgejo" "alloy" "grafana" "forgejo-admin" "forgejo-bootstrap" }
 set -eu
 service=${usage_service:-${1:-}}
 case $service in
 forgejo) profile=forgejo ;;
 alloy) profile=observability ;;
 grafana) profile=notifications,admin ;;
-forgejo-admin) profile='admin' ;;
+forgejo-admin | forgejo-bootstrap) profile='admin' ;;
 *) exit 2 ;;
 esac
 if [ "$service" = forgejo-admin ]; then
@@ -16,6 +16,10 @@ if [ "$service" = forgejo-admin ]; then
   action=$2
   case $action in create | change-password) ;; *) exit 2 ;; esac
   set -- "$service" "$action" "$3" "$4"
+elif [ "$service" = forgejo-bootstrap ]; then
+  [ "$#" = 3 ] || exit 2
+  case $3 in fresh | existing) ;; *) exit 2 ;; esac
+  set -- "$service" "$2" "$3"
 else
   [ "$#" -le 1 ] || exit 2
   set -- "$service"
@@ -24,7 +28,10 @@ base=$(CDPATH='' cd -- "$(dirname "$0")/../.." && pwd -P)
 # shellcheck source=.mise/tasks/_common
 . "$base/tasks/_common"
 root_only
-for file in "$base/tasks/security/service" "$base/tasks/security/child" /usr/local/bin/fnox /usr/local/bin/age; do trusted "$file"; done
+for file in "$base/tasks/security/service" "$base/tasks/security/child" \
+  /usr/local/libexec/mac-server/tasks/forgejo/bootstrap /usr/local/bin/fnox /usr/local/bin/age; do
+  trusted "$file"
+done
 private_file /etc/fnox/operational.key
 private_file /etc/fnox/config.toml
 cd /var/empty

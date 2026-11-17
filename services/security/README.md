@@ -24,6 +24,10 @@ updated `fnox.toml`, then rerun setup to sync Forgejo and restart Grafana. The t
 encrypts to the configured recipients and does not change the age identity. Keep
 sudo's normal env_reset policy.
 
+Setup uses the same password only for Forgejo's loopback API to register the
+local SSH public key and create the two private Git repositories. Curl reads it
+from a mode-600 temporary config that is removed when the task exits.
+
 Service users limit the impact of a compromised application. Forgejo owns its
 data; the monitoring account does not need write access to it or your personal
 credentials. Homebrew app binaries and user service configurations are opened

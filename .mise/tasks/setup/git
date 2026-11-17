@@ -13,15 +13,35 @@ if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
   mkdir -p "$HOME/.ssh"
   chmod 700 "$HOME/.ssh"
   ssh-keygen -t ed25519 -f "$HOME/.ssh/id_ed25519" -C contact@maclong.dev
-  cat "$HOME/.ssh/id_ed25519.pub"
-  say --wait 'Register the public key above with your Forgejo user (authentication and signing)' \
-    'Keep private-key recovery separate; it is not included in a public configuration bundle.'
 fi
 
 say 'Pointing configuration and robin at Forgejo'
 "$mise_bin" -C "$setup_repo" run git:forgejo
+public_key=$(cat "$HOME/.ssh/id_ed25519.pub")
+sudo /usr/local/libexec/mac-server/tasks/security/service \
+  forgejo-bootstrap "$public_key" "$setup_mode"
 if [ "$setup_mode" = fresh ]; then
-  say --wait 'Create empty mac/configuration and mac/robin repositories in Forgejo'
+  mkdir -p "$HOME/.ssh"
+  chmod 700 "$HOME/.ssh"
+  known_hosts=$HOME/.ssh/known_hosts
+  [ ! -L "$known_hosts" ] || {
+    printf 'Refusing linked SSH known_hosts file: %s\n' "$known_hosts" >&2
+    exit 1
+  }
+  : >>"$known_hosts"
+  chmod 600 "$known_hosts"
+  work=$(mktemp "${TMPDIR:-/tmp}/forgejo-host-key.XXXXXX")
+  trap 'rm -f "$work"' EXIT
+  trap 'exit 1' HUP INT TERM
+  ssh-keyscan -T 5 -t rsa -p 2222 127.0.0.1 >"$work" 2>/dev/null
+  ssh-keygen -lf "$work" >/dev/null || {
+    printf '%s\n' 'Could not verify the local Forgejo SSH host key.' >&2
+    exit 1
+  }
+  ssh-keygen -R '[127.0.0.1]:2222' -f "$known_hosts" >/dev/null
+  cat "$work" >>"$known_hosts"
+  rm -f "$work"
+  trap - EXIT HUP INT TERM
 fi
 for name in configuration robin; do
   checkout=$HOME/Developer/$name

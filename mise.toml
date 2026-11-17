@@ -3,8 +3,6 @@ dotfiles.default_mode = "symlink"
 dotfiles.root = "~/Developer/configuration/"
 experimental = true
 auto_update = true
-# The checkout is under macOS home protection that denies lockfile replacement.
-# Tool versions and update review remain declared in this config.
 lockfile = false
 
 [task_config]
