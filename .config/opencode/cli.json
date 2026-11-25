@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "system",
+    "mode": "system"
+  },
+  "diffs": {
+    "view": "unified",
+    "fullscreen": true
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false
+  },
+  "animations": true
+}

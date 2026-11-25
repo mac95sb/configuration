@@ -21,9 +21,10 @@ pre-existing identity is reused, never replaced, and deployment verifies it matc
 the reviewed fnox recipients. An existing encrypted Restic repository also makes
 `--new` fail closed. Setup checks state before changing services; never use `--new`
 to bypass a failed recovery.
-Mise bootstrap installs packages, preferences and symlinks, including Delta's
-instructions from `.config/delta/AGENTS.md` and `~/.config/vim/vimrc` from
-`.config/vim/vimrc`.
+Mise bootstrap installs packages, preferences and symlinks, including global
+OpenCode instructions and CLI preferences from `.config/opencode`, Rex
+keybindings from `.config/rex`, and the plain-language and Ponytail skills from
+`.agents/skills`.
 The existing Cloudflare Tunnel, DNS and Access policies are retained.
 Fresh setup also registers the local SSH public key with the new Forgejo account,
 creates the private `mac/configuration` and `mac/robin` repositories, and pins the
@@ -34,11 +35,11 @@ Mise installs do not provision or restart services automatically. Run
 `sh setup.sh --new` for a genuinely new host. Review changes **before** installing
 infrastructure tools. Mise itself never runs under sudo.
 
-If bootstrap reports permission errors in `~/.local/state/mise` or
-`~/.config/delta`, inspect their ownership first. Previous root-run setup may
-have left user state owned by root. Repair only the affected user-owned paths
-with administrator approval, then retry; do not work around it by running Mise
-under sudo.
+If bootstrap reports permission errors in `~/.local/state/mise`,
+`~/.config/rex` or `~/.config/opencode`, inspect their ownership first. Previous
+root-run setup may have left user state owned by root. Repair only the affected
+user-owned paths with administrator approval, then retry; do not work around it
+by running Mise under sudo.
 
 For an explicit maintenance window:
 

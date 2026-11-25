@@ -17,13 +17,17 @@ excludes = [
 cache = { enabled = false }
 
 [dotfiles]
-"~/.config/delta/AGENTS.md" = {}
 "~/.config/git/config" = {}
 "~/.config/git/ignore" = {}
 "~/.config/mise/config.toml" = { source = "~/Developer/configuration/mise.toml" }
+"~/.config/opencode/AGENTS.md" = {}
+"~/.config/opencode/cli.json" = {}
+"~/.config/rex/init.lua" = {}
 "~/.config/vim/vimrc" = {}
 "~/.config/zsh/.p10k.zsh" = {}
 "~/.config/zsh/.zshrc" = {}
+"~/.agents/skills/plain-language-responses/SKILL.md" = {}
+"~/.agents/skills/ponytail/SKILL.md" = {}
 "~/.zshenv" = { source = "~/Developer/configuration/.config/zsh/.zshenv" }
 
 [bootstrap.repos]
@@ -46,7 +50,6 @@ three_finger_drag = true
 [bootstrap.packages]
 # Homebrew apps and services
 "brew-cask:crossover" = "latest"                          # Crossover
-"brew-cask:zed-delta" = "latest"                          # Delta
 "brew:forgejo" = "latest"                                 # Forgejo
 "brew:grafana" = "latest"                                 # Grafana
 "brew-cask:mole-app" = "latest"                           # Mole
@@ -92,3 +95,4 @@ taplo = "latest"
 # Interactive and package tools
 github-cli = "latest"
 mas = "latest"
+opencode = "latest"
