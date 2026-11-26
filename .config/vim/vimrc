@@ -1,7 +1,9 @@
+" Options
 set nocompatible
 set encoding=utf-8
 set fileencoding=utf-8
 set number
+set relativenumber
 set ruler
 set showcmd
 set wildmenu
@@ -17,16 +19,16 @@ set expandtab
 set autoindent
 set history=1000
 
-" Use Vim's built-in filetype detection and syntax highlighting.
+" Syntax
 filetype plugin indent on
 syntax on
 
-" Writing-oriented defaults for Markdown and plain-text notes.
+" Autocommands
 augroup writing
   autocmd!
   autocmd FileType markdown,text setlocal wrap linebreak spell
   autocmd FileType markdown,text setlocal nosmartindent
 augroup END
 
-" Clear search highlighting with <Esc>.
+" Mappings
 nnoremap <silent> <Esc> :nohlsearch<CR>
