@@ -32,7 +32,8 @@ cache = { enabled = false }
 
 [bootstrap.repos]
 "~/Developer/configuration" = { url = "git@git.maclong.dev:mac/configuration.git" }
-"~/Developer/robin" = { url = "git@git.maclong.dev:mac/robin.git" }
+"~/Developer/web-framework/robin" = { url = "git@git.maclong.dev:mac/robin.git" }
+"~/Developer/web-framework/robin-template" = { url = "git@git.maclong.dev:mac/robin-template.git" }
 
 [bootstrap.macos.defaults."com.apple.WindowManager"]
 EnableTiledWindowMargins = true
