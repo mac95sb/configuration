@@ -1,23 +1,22 @@
 " Options
+set autoindent
+set backspace=indent,eol,start
+set expandtab
+set hidden
+set history=1000
+set hlsearch
+set ignorecase
+set incsearch
 set nocompatible
-set encoding=utf-8
-set fileencoding=utf-8
+set nowrap
 set number
 set relativenumber
 set ruler
-set showcmd
-set wildmenu
-set incsearch
-set hlsearch
-set ignorecase
-set smartcase
-set hidden
-set backspace=indent,eol,start
-set tabstop=2
 set shiftwidth=2
-set expandtab
-set autoindent
-set history=1000
+set showcmd
+set smartcase
+set tabstop=2
+set wildmenu
 
 " Syntax
 filetype plugin indent on
