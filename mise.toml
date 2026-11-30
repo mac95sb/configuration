@@ -72,19 +72,19 @@ three_finger_drag = true
 
 [tools]
 # Host services
-caddy = "2.11.4"
-cloudflared = "2026.7.3"
-"github:grafana/alloy" = "1.18.1"
-"github:grafana/loki" = "3.7.6"
-"github:prometheus/blackbox_exporter" = "0.28.0"
-"aqua:prometheus/prometheus" = "3.14.0"
-pitchfork = "2.26.0"
-"ubi:prometheus/node_exporter" = "1.12.1"
+caddy = "2.11.9"
+cloudflared = "2026.11.2"
+"github:grafana/alloy" = "1.22.0"
+"github:grafana/loki" = "3.7.11"
+"github:prometheus/blackbox_exporter" = "0.29.1"
+"aqua:prometheus/prometheus" = "3.16.0"
+pitchfork = "2.36.0"
+"ubi:prometheus/node_exporter" = "1.13.1"
 
 # Recovery and deployment tools
-age = "1.3.1"
-fnox = "1.31.1"
-restic = "0.18.1"
+age = "1.3.2"
+fnox = "1.50.0"
+restic = "0.20.0"
 
 # Configuration and shell checks
 hk = "latest"
