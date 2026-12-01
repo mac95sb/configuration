@@ -22,6 +22,7 @@ cache = { enabled = false }
 "~/.config/mise/config.toml" = { source = "~/Developer/configuration/mise.toml" }
 "~/.config/opencode/AGENTS.md" = {}
 "~/.config/opencode/cli.json" = {}
+"~/.config/opencode/opencode.json" = {}
 "~/.config/rex/init.lua" = {}
 "~/.config/vim/vimrc" = {}
 "~/.config/zsh/.p10k.zsh" = {}
@@ -54,7 +55,6 @@ cache = { enabled = false }
 [bootstrap.repos]
 "~/Developer/configuration" = { url = "git@git.maclong.dev:mac/configuration.git" }
 "~/Developer/web-framework/robin" = { url = "git@git.maclong.dev:mac/robin.git" }
-"~/Developer/web-framework/robin-template" = { url = "git@git.maclong.dev:mac/robin-template.git" }
 
 [bootstrap.macos.defaults."com.apple.WindowManager"]
 EnableTiledWindowMargins = true
@@ -77,6 +77,7 @@ three_finger_drag = true
 "brew-cask:mole-app" = "latest"                           # Mole
 "brew-cask:font-sf-mono-nerd-font-ligaturized" = "latest" # SF Mono
 "brew-cask:font-sf-pro" = "latest"                        # SF Pro
+"brew-cask:tailscale" = "latest"                          # Tailscale
 
 # Mac App Store
 "mas:424390742" = "latest"  # Compressor
