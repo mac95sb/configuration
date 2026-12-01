@@ -64,9 +64,9 @@ else
     }
   done
 fi
-for name in configuration robin; do
-  [ -d "$HOME/Developer/$name/.git" ] || {
-    printf 'Missing checkout: %s\n' "$HOME/Developer/$name" >&2
+for checkout in "$HOME/Developer/configuration" "$HOME/Developer/web-framework/robin"; do
+  [ -d "$checkout/.git" ] || {
+    printf 'Missing checkout: %s\n' "$checkout" >&2
     exit 1
   }
 done

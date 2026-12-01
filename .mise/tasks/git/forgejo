@@ -1,11 +1,14 @@
 #!/bin/sh
-#MISE description="Set configuration and robin origin to Forgejo; preserve previous remotes"
+#MISE description="Set configuration and web framework origins to Forgejo; preserve previous remotes"
 #MISE extends="uncached"
-# Preserve previous hosting remotes; make Forgejo the default for both checkouts.
+# Preserve previous hosting remotes; make Forgejo the default for each checkout.
 set -eu
 [ "$#" = 0 ] || exit 2
 for name in configuration robin; do
-  checkout=/Users/mac/Developer/$name
+  case $name in
+  configuration) checkout=$HOME/Developer/configuration ;;
+  *) checkout=$HOME/Developer/web-framework/$name ;;
+  esac
   url=git@git.maclong.dev:mac/$name.git
   test -d "$checkout/.git" || {
     printf 'Missing checkout: %s\n' "$checkout" >&2

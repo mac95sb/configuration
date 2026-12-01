@@ -18,6 +18,5 @@ for tool in age alloy blackbox_exporter caddy cloudflared fnox loki node_exporte
     printf 'age-keygen\t%s/age-keygen\n' "$(dirname "$path")" >>"$work/tools"
   fi
 done
-# Discovery belongs only to this explicit administrative boundary, never boot.
 sudo /usr/bin/env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME=/var/root \
   /bin/sh "$repo/.mise/tasks/daemon/deploy" "$repo" "$work/tools" "$stage" "$config"

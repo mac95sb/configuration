@@ -20,11 +20,11 @@ cache = { enabled = false }
 "~/.config/git/config" = {}
 "~/.config/git/ignore" = {}
 "~/.config/mise/config.toml" = { source = "~/Developer/configuration/mise.toml" }
+"~/.config/nvim/init.lua" = {}
 "~/.config/opencode/AGENTS.md" = {}
 "~/.config/opencode/cli.json" = {}
 "~/.config/opencode/opencode.json" = {}
 "~/.config/rex/init.lua" = {}
-"~/.config/vim/vimrc" = {}
 "~/.config/zsh/.p10k.zsh" = {}
 "~/.config/zsh/.zshrc" = {}
 "~/.agents/skills/plain-language-responses/SKILL.md" = {}
@@ -114,6 +114,9 @@ pkl = "latest"
 shellcheck = "latest"
 shfmt = "latest"
 taplo = "latest"
+
+# Editor
+neovim = "latest"
 
 # Interactive and package tools
 fzf = "latest"

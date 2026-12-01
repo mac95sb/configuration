@@ -38,7 +38,7 @@ export PATH="$work/bin:$PATH" FIXTURE_LOG="$work/calls"
 # State checks use disposable checkouts and a privilege shim.
 export FIXTURE_READY=true FIXTURE_PITCHFORK=true FIXTURE_PITCHFORK_LABEL=pitchfork
 FIXTURE_PITCHFORK=false
-mkdir -p "$work/home/Developer/configuration/.git" "$work/home/Developer/robin/.git"
+mkdir -p "$work/home/Developer/configuration/.git" "$work/home/Developer/web-framework/robin/.git"
 HOME=$work/home FIXTURE_READY=true usage_new=false /bin/sh "$repo/.mise/tasks/setup/state-check"
 if HOME=$work/home FIXTURE_READY=true usage_new=true /bin/sh "$repo/.mise/tasks/setup/state-check"; then
   echo 'Fresh setup accepted existing service state.' >&2

@@ -5,12 +5,14 @@
     "mode": "system"
   },
   "diffs": {
-    "view": "unified",
-    "fullscreen": true
+    "view": "unified"
   },
   "session": {
-    "sidebar": "auto",
+    "sidebar": "hide",
     "scrollbar": false
   },
-  "animations": true
+  "animations": true,
+  "tabs": {
+    "indicators": "status"
+  }
 }

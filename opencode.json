@@ -1,9 +1,19 @@
 {
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openai/gpt-6-luna",
   "mcp": {
     "servers": {
-      "superlogical": {
+      "cloudflare": {
         "type": "remote",
-        "url": "https://www.superlogical.com/rex/community-mcp"
+        "url": "https://mcp.cloudflare.com/mcp"
+      },
+      "figma": {
+        "type": "remote",
+        "url": "https://mcp.figma.com/mcp"
+      },
+      "notion": {
+        "type": "remote",
+        "url": "https://mcp.notion.com/mcp"
       }
     }
   }

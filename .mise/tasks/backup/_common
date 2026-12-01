@@ -132,8 +132,12 @@ check_payload() {
     [ "$(sqlite3 "$db" 'PRAGMA integrity_check;')" = ok ] || die "Database integrity failure: $db"
   done
   for name in configuration robin; do
-    git_at "$payload/developer/$name" fsck --full
-    git_at "$payload/developer/$name" bundle verify "$payload/bundles/$name.bundle"
+    checkout=$payload/developer/$name
+    if [ "$name" = robin ] && [ -d "$payload/developer/web-framework/robin/.git" ]; then
+      checkout=$payload/developer/web-framework/robin
+    fi
+    git_at "$checkout" fsck --full
+    git_at "$checkout" bundle verify "$payload/bundles/$name.bundle"
   done
 }
 
@@ -168,7 +172,7 @@ as_metrics() {
 
 checkpoint() {
   restic_cmd cat config >/dev/null
-  for required in "$developer/configuration/.git" "$developer/robin/.git" "$forgejo/data/forgejo.db" "$grafana/grafana.db"; do
+  for required in "$developer/configuration/.git" "$developer/web-framework/robin/.git" "$forgejo/data/forgejo.db" "$grafana/grafana.db"; do
     [ -e "$required" ] && [ ! -L "$required" ] || die "Mandatory source missing or linked: $required"
   done
   mkdir "$work/payload" "$work/payload/bundles"
@@ -177,6 +181,7 @@ checkpoint() {
     --exclude .cache --exclude Caches "$developer/" "$work/payload/developer/"
   for name in configuration robin; do
     checkout=$work/payload/developer/$name
+    [ "$name" != robin ] || checkout=$work/payload/developer/web-framework/robin
     [ -d "$checkout/.git" ] && [ ! -L "$checkout/.git" ] || die 'Recovery checkouts require an internal .git directory.'
     [ ! -e "$checkout/.git/objects/info/alternates" ] && [ ! -L "$checkout/.git/objects/info/alternates" ] ||
       die 'Git alternates require a separate recovery plan.'

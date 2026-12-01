@@ -71,7 +71,7 @@
                 "value": 99
               },
               {
-                "color": "#4fb8ac",
+                "color": "#70c4b8",
                 "value": 99.9
               }
             ]
@@ -149,7 +149,7 @@
                 "value": 99
               },
               {
-                "color": "#4fb8ac",
+                "color": "#70c4b8",
                 "value": 99.9
               }
             ]
@@ -297,7 +297,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#4fb8ac"
+                  "fixedColor": "#70c4b8"
                 }
               }
             ]
@@ -414,7 +414,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#4fb8ac",
+                "color": "#70c4b8",
                 "value": null
               },
               {
@@ -434,7 +434,7 @@
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#4fb8ac"
+            "fixedColor": "#70c4b8"
           }
         },
         "overrides": []
@@ -518,7 +518,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#4fb8ac",
+                "color": "#70c4b8",
                 "value": null
               },
               {
@@ -538,7 +538,7 @@
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#4fb8ac"
+            "fixedColor": "#70c4b8"
           },
           "min": 0,
           "max": 100
@@ -724,7 +724,7 @@
                 "value": 1209600
               },
               {
-                "color": "#4fb8ac",
+                "color": "#70c4b8",
                 "value": 2592000
               }
             ]
@@ -1049,7 +1049,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#4fb8ac",
+                "color": "#70c4b8",
                 "value": null
               },
               {
@@ -1146,7 +1146,7 @@
           "decimals": 0,
           "color": {
             "mode": "fixed",
-            "fixedColor": "#4fb8ac"
+            "fixedColor": "#70c4b8"
           }
         },
         "overrides": [
@@ -1305,7 +1305,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#4fb8ac"
+                  "fixedColor": "#70c4b8"
                 }
               }
             ]

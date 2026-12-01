@@ -15,7 +15,7 @@ if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
   ssh-keygen -t ed25519 -f "$HOME/.ssh/id_ed25519" -C contact@maclong.dev
 fi
 
-say 'Pointing configuration and robin at Forgejo'
+say 'Pointing configuration and web framework repositories at Forgejo'
 "$mise_bin" -C "$setup_repo" run git:forgejo
 public_key=$(cat "$HOME/.ssh/id_ed25519.pub")
 sudo /usr/local/libexec/mac-server/tasks/security/service \
@@ -44,7 +44,10 @@ if [ "$setup_mode" = fresh ]; then
   trap - EXIT HUP INT TERM
 fi
 for name in configuration robin; do
-  checkout=$HOME/Developer/$name
+  case $name in
+  configuration) checkout=$HOME/Developer/configuration ;;
+  *) checkout=$HOME/Developer/web-framework/$name ;;
+  esac
   GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=10' git -C "$checkout" ls-remote origin HEAD
   if [ "$setup_mode" = fresh ]; then
     git -C "$checkout" push origin --all

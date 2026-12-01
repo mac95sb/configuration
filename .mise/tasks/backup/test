@@ -45,10 +45,12 @@ age-keygen -o "$work/etc/operational.key"
 recipient=$(age-keygen -y "$work/etc/operational.key")
 printf '[providers.age]\ntype = "age"\nrecipients = ["%s"]\n' "$recipient" >"$work/etc/config.toml"
 for name in configuration robin; do
-  git init -q -b main "$work/Developer/$name"
-  echo fixture >"$work/Developer/$name/tracked"
-  git -C "$work/Developer/$name" add tracked
-  git -C "$work/Developer/$name" -c user.name=Fixture -c user.email=fixture@example.invalid \
+  checkout=$work/Developer/$name
+  [ "$name" != robin ] || checkout=$work/Developer/web-framework/robin
+  git init -q -b main "$checkout"
+  echo fixture >"$checkout/tracked"
+  git -C "$checkout" add tracked
+  git -C "$checkout" -c user.name=Fixture -c user.email=fixture@example.invalid \
     -c commit.gpgsign=false -c core.hooksPath=/var/empty commit -qm fixture
 done
 echo 'private uncommitted work' >"$work/Developer/configuration/private"

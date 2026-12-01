@@ -7,8 +7,9 @@ iCloud Drive as `mac`. There is no Python runtime, R2 backend, mirror or courier
 ## Setup
 
 Use the `mac` account at `/Users/mac`, with Command Line Tools and Homebrew.
-Keep configuration at `~/Developer/configuration` and robin at `~/Developer/robin`.
-Both checkouts must exist before provisioning. Recovery comes **before** setup.
+Keep configuration at `~/Developer/configuration` and robin at
+`~/Developer/web-framework/robin`. Both checkouts must exist before provisioning.
+Recovery comes **before** setup.
 
 ```sh
 cd ~/Developer/configuration
