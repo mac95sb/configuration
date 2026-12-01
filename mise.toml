@@ -116,6 +116,8 @@ shfmt = "latest"
 taplo = "latest"
 
 # Interactive and package tools
+fzf = "latest"
+ripgrep = "latest"
 github-cli = "latest"
 mas = "latest"
 opencode = "latest"

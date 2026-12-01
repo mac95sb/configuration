@@ -31,3 +31,118 @@ augroup END
 
 " Mappings
 nnoremap <silent> <Esc> :nohlsearch<CR>
+
+" fzf defaults
+if executable('rg')
+  let $FZF_DEFAULT_COMMAND = 'rg --files --hidden --glob "!.git"'
+  let $FZF_DEFAULT_OPTS = '--height 40% --layout=reverse --border'
+endif
+
+" Native Vim commands using fzf and ripgrep
+if executable('fzf') && executable('rg')
+  function! s:FzfRun(source, sink) abort
+    if empty(a:source)
+      return
+    endif
+    let l:selection = system('fzf --height 40% --layout=reverse --border', join(a:source, "\n") . "\n")
+    if v:shell_error == 0 && !empty(l:selection)
+      call call(a:sink, [substitute(l:selection, '\n\+$', '', '')])
+    endif
+  endfunction
+
+  function! s:FzfFiles() abort
+    call s:FzfRun(systemlist('rg --files --hidden --glob "!.git"'), function('s:OpenFile'))
+  endfunction
+
+  function! s:OpenFile(path) abort
+    execute 'edit ' . fnameescape(a:path)
+  endfunction
+
+  function! s:FzfRg(query) abort
+    let l:query = empty(a:query) ? input('Search: ') : a:query
+    if empty(l:query)
+      return
+    endif
+    let l:command = 'rg --line-number --column --no-heading --color never --smart-case --hidden --glob "!.git" -- ' . shellescape(l:query)
+    call s:FzfRun(systemlist(l:command), function('s:OpenMatch'))
+  endfunction
+
+  function! s:OpenMatch(match) abort
+    let l:parts = split(a:match, ':', 3)
+    if len(l:parts) < 3 || !filereadable(l:parts[0])
+      return
+    endif
+    execute 'edit ' . fnameescape(l:parts[0])
+    call cursor(str2nr(l:parts[1]), str2nr(l:parts[2]))
+  endfunction
+
+  function! s:FzfCommits() abort
+    let l:commits = systemlist('git log --oneline --decorate --all')
+    call s:FzfRun(l:commits, function('s:ShowCommit'))
+  endfunction
+
+  function! s:ShowCommit(commit) abort
+    let l:hash = matchstr(a:commit, '^\x\+')
+    if !empty(l:hash)
+      let l:lines = systemlist('git show --stat --oneline ' . shellescape(l:hash))
+      call setqflist([], 'r', {'lines': l:lines, 'title': 'Commit ' . l:hash})
+      copen
+    endif
+  endfunction
+
+  function! s:FzfBuffers() abort
+    let l:buffers = filter(range(1, bufnr('$')), 'buflisted(v:val)')
+    call s:FzfRun(map(l:buffers, 'bufname(v:val) ==# "" ? "[No Name] (buffer " . v:val . ")" : bufname(v:val)'), function('s:OpenBuffer'))
+  endfunction
+
+  function! s:OpenBuffer(buffer) abort
+    let l:number = matchstr(a:buffer, '(buffer \zs\d\+\ze)')
+    if !empty(l:number)
+      execute 'buffer ' . l:number
+    else
+      execute 'buffer ' . fnameescape(a:buffer)
+    endif
+  endfunction
+
+  function! s:FzfHistory() abort
+    let l:history = []
+    for l:index in range(1, histnr('cmd'))
+      let l:command = histget('cmd', l:index)
+      if !empty(l:command)
+        call add(l:history, l:command)
+      endif
+    endfor
+    call s:FzfRun(reverse(l:history), function('s:RunCommand'))
+  endfunction
+
+  function! s:RunCommand(command) abort
+    call feedkeys(':' . a:command . "\<CR>", 'n')
+  endfunction
+
+  function! s:FzfLines() abort
+    call s:FzfRun(map(range(1, line('$')), 'printf("%5d  %s", v:val, getline(v:val))'), function('s:GoToLine'))
+  endfunction
+
+  function! s:FzfMarks() abort
+    call s:FzfRun(split(execute('marks'), "\n")[1:], function('s:GoToMark'))
+  endfunction
+
+  function! s:GoToMark(mark) abort
+    let l:name = matchstr(a:mark, '^\s*\zs\S')
+    if !empty(l:name)
+      execute 'normal! `' . l:name
+    endif
+  endfunction
+
+  function! s:GoToLine(line) abort
+    call cursor(str2nr(matchstr(a:line, '^\s*\zs\d\+')), 1)
+  endfunction
+
+  command! Files call <SID>FzfFiles()
+  command! -nargs=* Rg call <SID>FzfRg(<q-args>)
+  command! Commits call <SID>FzfCommits()
+  command! Buffers call <SID>FzfBuffers()
+  command! History call <SID>FzfHistory()
+  command! Lines call <SID>FzfLines()
+  command! Marks call <SID>FzfMarks()
+endif
