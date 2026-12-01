@@ -28,6 +28,26 @@ cache = { enabled = false }
 "~/.config/zsh/.zshrc" = {}
 "~/.agents/skills/plain-language-responses/SKILL.md" = {}
 "~/.agents/skills/ponytail/SKILL.md" = {}
+"~/.agents/skills/animate" = {}
+"~/.agents/skills/animate-expo" = {}
+"~/.agents/skills/animation-performance" = {}
+"~/.agents/skills/animation-vocabulary" = {}
+"~/.agents/skills/apple-design" = {}
+"~/.agents/skills/ask-emil" = {}
+"~/.agents/skills/ask-sonner" = {}
+"~/.agents/skills/break-ui" = {}
+"~/.agents/skills/choreograph" = {}
+"~/.agents/skills/emil-design-eng" = {}
+"~/.agents/skills/find-animation-opportunities" = {}
+"~/.agents/skills/gestures" = {}
+"~/.agents/skills/improve-animations" = {}
+"~/.agents/skills/learn-taste" = {}
+"~/.agents/skills/mobile-native" = {}
+"~/.agents/skills/pick-ui-library" = {}
+"~/.agents/skills/prototype" = {}
+"~/.agents/skills/remove-animations" = {}
+"~/.agents/skills/review-animations" = {}
+"~/.agents/skills/write-swift" = {}
 "~/.zshenv" = { source = "~/Developer/configuration/.config/zsh/.zshenv" }
 
 [bootstrap.repos]
