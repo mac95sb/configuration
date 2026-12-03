@@ -1,0 +1,105 @@
+#!/usr/bin/env -S mise exec python@3 -- python3
+#MISE description="Install or update pinned upstream agent skills"
+"""Install skills listed in .agents/skills/sources.toml."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+from pathlib import Path
+
+
+REPO = Path(__file__).resolve().parents[3]
+MANIFEST = REPO / ".agents/skills/sources.toml"
+DESTINATION = Path.home() / ".agents/skills"
+
+
+def run(*args: str) -> None:
+    subprocess.run(args, check=True)
+
+
+def checkout_source(source: dict, temp: Path) -> tuple[Path, str]:
+    url = source["url"]
+    revision = source["revision"]
+    repo_name = url.removesuffix(".git").rsplit("/", 1)[-1]
+    checkout = temp / repo_name
+    run("git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", url, str(checkout))
+    run("git", "-C", str(checkout), "checkout", "--quiet", "--detach", revision)
+    resolved_revision = subprocess.run(
+        ["git", "-C", str(checkout), "rev-parse", "HEAD"],
+        check=True,
+        text=True,
+        capture_output=True,
+    ).stdout.strip()
+    if resolved_revision != revision:
+        raise RuntimeError(f"{url}: requested {revision}, resolved {resolved_revision}")
+    return checkout, resolved_revision
+
+
+def install(checkout: Path, source: dict, skill: str, source_path: str) -> None:
+    url = source["url"]
+    revision = source["revision"]
+    skills_path = Path(source["skills_path"])
+    skill_dir = checkout / skills_path / source_path
+    if not (skill_dir / "SKILL.md").is_file():
+        root_skill = checkout / source_path
+        if (root_skill / "SKILL.md").is_file():
+            skill_dir = root_skill
+        elif source_path == skill and (checkout / "SKILL.md").is_file():
+            skill_dir = checkout
+    skill_file = skill_dir / "SKILL.md"
+    if not skill_file.is_file():
+        raise FileNotFoundError(f"Missing SKILL.md: {skill_file}")
+
+    target = DESTINATION / skill
+    if target.exists() or target.is_symlink():
+        marker = target / ".upstream-source"
+        marker_lines = marker.read_text().splitlines() if marker.is_file() else []
+        is_same_source = len(marker_lines) >= 2 and marker_lines[:2] == [url, revision]
+        if not is_same_source:
+            raise RuntimeError(f"Refusing to replace unmanaged skill: {target}")
+
+    stage = Path(tempfile.mkdtemp(prefix=f".{skill}.", dir=DESTINATION))
+    try:
+        shutil.copytree(skill_dir, stage, dirs_exist_ok=True, symlinks=True)
+        relative_source = skill_dir.relative_to(checkout).as_posix()
+        (stage / ".upstream-source").write_text(
+            f"{url}\n{revision}\n{relative_source}\n"
+        )
+        if target.exists() or target.is_symlink():
+            shutil.rmtree(target)
+        stage.rename(target)
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+    print(f"Installed {skill} at {revision}")
+
+
+def main() -> int:
+    if len(sys.argv) != 1:
+        print("usage: mise run skills:update", file=sys.stderr)
+        return 2
+
+    manifest = tomllib.loads(MANIFEST.read_text())
+    DESTINATION.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="agent-skills.") as temporary:
+        temp = Path(temporary)
+        for source in manifest.get("source", []):
+            checkout, revision = checkout_source(source, temp)
+            source = {**source, "revision": revision}
+            for skill in source.get("skills", []):
+                install(checkout, source, skill, skill)
+            for alias in source.get("skill", []):
+                install(checkout, source, alias["name"], alias["checkout"])
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (KeyError, OSError, RuntimeError, subprocess.CalledProcessError, ValueError) as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(1)

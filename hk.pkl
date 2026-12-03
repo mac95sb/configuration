@@ -6,11 +6,15 @@ exclude = List(".config/zsh/.p10k.zsh")
 
 local linters = new Mapping<String, Step> {
   ["shellcheck"] {
-    glob = List("*.sh", ".mise/tasks/**")
+    glob = List("*.sh")
     check = "shellcheck -x {{files}}"
   }
+  ["python"] {
+    glob = List(".mise/tasks/skills/update")
+    check = "python3 -m py_compile {{files}}"
+  }
   ["shfmt"] {
-    glob = List("*.sh", ".mise/tasks/**")
+    glob = List("*.sh")
     check = "shfmt -i 2 -d --apply-ignore {{files}}"
     check_diff = "shfmt -i 2 -d --apply-ignore {{files}}"
     fix = "shfmt -i 2 -w --apply-ignore {{files}}"
@@ -22,31 +26,6 @@ local linters = new Mapping<String, Step> {
   ["detect-private-key"] = Builtins.detect_private_key
   ["check-merge-conflict"] = Builtins.check_merge_conflict
   ["trailing-whitespace"] = Builtins.trailing_whitespace
-  ["caddy-validate"] {
-    glob = List("services/caddy/Caddyfile")
-    check =
-      "validation_log=$(mktemp \"${TMPDIR:-/tmp}/caddy-validate.XXXXXX\") && trap 'rm -f \"$validation_log\"' EXIT && CADDY_ACCESS_LOG=\"$validation_log\" caddy validate --config services/caddy/Caddyfile"
-  }
-  ["cloudflared-validate"] {
-    glob = List("services/cloudflared/config.yml")
-    check = "cloudflared --config services/cloudflared/config.yml tunnel ingress validate"
-  }
-  ["blackbox-validate"] {
-    glob = List("services/blackbox/config.yml")
-    check = "blackbox_exporter --config.file=services/blackbox/config.yml --config.check"
-  }
-  ["prometheus-validate"] {
-    glob = List("services/prometheus/config.yml")
-    check = "promtool check config services/prometheus/config.yml"
-  }
-  ["loki-validate"] {
-    glob = List("services/loki/config.yml")
-    check = "loki -config.file=services/loki/config.yml -verify-config"
-  }
-  ["alloy-validate"] {
-    glob = List("services/alloy/config.alloy")
-    check = "alloy validate services/alloy/config.alloy"
-  }
 }
 
 hooks {

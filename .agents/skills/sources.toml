@@ -1,0 +1,65 @@
+# Upstream skills listed here are copied into ~/.agents/skills by
+# `mise run skills:update`. Review upstream changes before updating pins.
+
+[[source]]
+url = "https://github.com/shawn-sandy/agent-ui-skills.git"
+revision = "f71c7e5f100f2cd1ebbbf2622c256500ad5ac950"
+skills_path = "skills"
+skills = [
+  "ui-alert",
+  "ui-box",
+  "ui-button",
+  "ui-compose",
+  "ui-dialog",
+  "ui-popover",
+  "ui-tabs",
+  "ui-theme",
+]
+
+[[source]]
+url = "https://github.com/GoogleChrome/modern-web-guidance.git"
+revision = "9eb7c2884b645e85d6da1731fcaa96f5146f01a6"
+skills_path = "skills"
+skills = ["modern-web-guidance"]
+
+[[source]]
+url = "https://github.com/mikezupper/modern-css-skill.git"
+revision = "52a9eb3e54800db65bed7e94fc20ddbf28774a49"
+skills_path = "."
+skills = ["modern-css-skill"]
+
+[[source]]
+url = "https://github.com/AvdLee/SwiftUI-Agent-Skill.git"
+revision = "62bd760f005093d1e2e4de5db156e456a5f96400"
+skills_path = "skills"
+skills = ["swiftui-expert-skill"]
+
+[[source]]
+url = "https://github.com/Erikote04/Swift-API-Design-Guidelines-Agent-Skill.git"
+revision = "36cdc1b5680f5d6c5c52c353a6857d176f4929e8"
+skills_path = "swift-api-design-guidelines-skill"
+skills = ["swift-api-design-guidelines-skill"]
+
+[[source]]
+url = "https://github.com/telegraphic-dev/mise-skill.git"
+revision = "79380e7af520897aac509e7b8f05b1312b79a352"
+skills_path = "mise"
+skills = ["mise"]
+
+[[source]]
+url = "https://github.com/twostraws/SwiftData-Agent-Skill.git"
+revision = "8051f177a0076e7fd45bdf4ee687b070ba58fdc6"
+skills_path = "swiftdata-pro"
+skills = ["swiftdata-pro"]
+
+[[source]]
+url = "https://github.com/twostraws/Swift-Concurrency-Agent-Skill.git"
+revision = "bee3f69ba17142da148d3c5406f148ed62592b69"
+skills_path = "swift-concurrency-pro"
+skills = ["swift-concurrency-pro"]
+
+[[source]]
+url = "https://github.com/twostraws/Swift-Testing-Agent-Skill.git"
+revision = "2d6bba14a3c8bf3694f218b92fffe617c41ae43e"
+skills_path = "swift-testing-pro"
+skills = ["swift-testing-pro"]

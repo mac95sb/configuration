@@ -4,14 +4,9 @@ dotfiles.root = "~/Developer/configuration/"
 experimental = true
 auto_update = true
 lockfile = false
-
-[task_config]
-excludes = [
-  ".mise/tasks/_common",
-  ".mise/tasks/backup/_common",
-  ".mise/tasks/recovery/_common",
-  ".mise/tasks/setup/_common",
-]
+skills.dir = "~/.agents/skills"
+skills.auto_sync = true
+skills.prune = true
 
 [task_templates.uncached]
 cache = { enabled = false }
@@ -27,34 +22,10 @@ cache = { enabled = false }
 "~/.config/rex/init.lua" = {}
 "~/.config/zsh/.p10k.zsh" = {}
 "~/.config/zsh/.zshrc" = {}
-"~/.agents/skills/plain-language-responses/SKILL.md" = {}
-"~/.agents/skills/ponytail/SKILL.md" = {}
-"~/.agents/skills/animate" = {}
-"~/.agents/skills/animate-expo" = {}
-"~/.agents/skills/animation-performance" = {}
-"~/.agents/skills/animation-vocabulary" = {}
-"~/.agents/skills/apple-design" = {}
-"~/.agents/skills/ask-emil" = {}
-"~/.agents/skills/ask-sonner" = {}
-"~/.agents/skills/break-ui" = {}
-"~/.agents/skills/choreograph" = {}
-"~/.agents/skills/emil-design-eng" = {}
-"~/.agents/skills/find-animation-opportunities" = {}
-"~/.agents/skills/gh-cli" = {}
-"~/.agents/skills/gestures" = {}
-"~/.agents/skills/improve-animations" = {}
-"~/.agents/skills/learn-taste" = {}
-"~/.agents/skills/mobile-native" = {}
-"~/.agents/skills/pick-ui-library" = {}
-"~/.agents/skills/prototype" = {}
-"~/.agents/skills/remove-animations" = {}
-"~/.agents/skills/review-animations" = {}
-"~/.agents/skills/write-swift" = {}
 "~/.zshenv" = { source = "~/Developer/configuration/.config/zsh/.zshenv" }
 
 [bootstrap.repos]
-"~/Developer/configuration" = { url = "git@git.maclong.dev:mac/configuration.git" }
-"~/Developer/web-framework/robin" = { url = "git@git.maclong.dev:mac/robin.git" }
+"~/Developer/configuration" = { url = "https://github.com/maclong/configuration.git" }
 
 [bootstrap.macos.defaults."com.apple.WindowManager"]
 EnableTiledWindowMargins = true
@@ -70,14 +41,11 @@ tap_to_click = true
 three_finger_drag = true
 
 [bootstrap.packages]
-# Homebrew apps and services
+# Personal applications
 "brew-cask:crossover" = "latest"                          # Crossover
-"brew:forgejo" = "latest"                                 # Forgejo
-"brew:grafana" = "latest"                                 # Grafana
 "brew-cask:mole-app" = "latest"                           # Mole
 "brew-cask:font-sf-mono-nerd-font-ligaturized" = "latest" # SF Mono
 "brew-cask:font-sf-pro" = "latest"                        # SF Pro
-"brew-cask:tailscale" = "latest"                          # Tailscale
 
 # Mac App Store
 "mas:424390742" = "latest"  # Compressor
@@ -93,24 +61,10 @@ three_finger_drag = true
 "mas:497799835" = "latest"  # Xcode
 
 [tools]
-# Host services
-caddy = "2.11.9"
-cloudflared = "2026.11.2"
-"github:grafana/alloy" = "1.22.0"
-"github:grafana/loki" = "3.7.11"
-"github:prometheus/blackbox_exporter" = "0.29.1"
-"aqua:prometheus/prometheus" = "3.16.0"
-pitchfork = "2.36.0"
-"github:prometheus/node_exporter" = "1.13.1"
-
-# Recovery and deployment tools
-age = "1.3.2"
-fnox = "1.50.0"
-restic = "0.20.0"
-
 # Configuration and shell checks
 hk = "latest"
 pkl = "latest"
+python = "latest"
 shellcheck = "latest"
 shfmt = "latest"
 taplo = "latest"
@@ -119,7 +73,6 @@ taplo = "latest"
 neovim = "latest"
 
 # Interactive and package tools
-fzf = "latest"
 ripgrep = "latest"
 github-cli = "latest"
 mas = "latest"
